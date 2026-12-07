@@ -34,6 +34,15 @@ Golden Phase OS boots and runs on the Zynq-7000 board. On the current research i
 
 A bootable image for the **Zynq-7000 PZ7020** board is on the [Releases](https://github.com/lightspeedstudio/Golden-Phase-Operating-System/releases) page, with step-by-step instructions. Copy it to a FAT32 microSD card as `BOOT.BIN`, set the board to SD boot, and open the serial console at 115200 8-N-1.
 
+## Documentation
+
+| Doc | What's in it |
+|---|---|
+| [Getting started](docs/GETTING_STARTED.md) | SD card setup, boot, first commands |
+| [Commands](docs/COMMANDS.md) | Every command at the `gpos>` prompt |
+| [Features](docs/FEATURES.md) | What the OS does and what is verified on the board |
+| [Architecture](docs/ARCHITECTURE.md) | Layers, hardware, boot sequence, storage, security |
+
 ## Source code
 
 **The full open-source code is available now on request.** Email the founder at **lightspeedstudio.io@gmail.com** or **support@lightspeedstudio.io**.
