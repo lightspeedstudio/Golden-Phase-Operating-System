@@ -132,7 +132,7 @@
 </table>
 
 <h2 id="s5"><span class="num">5</span> Boot chain</h2>
-<p>v2.1 boots with its own stage-1 loader, <strong>GP-S1</strong>, instead of a vendor first-stage loader.</p>
+<p>GPOS boots with <strong>GP-S1, the LightSpeed Studio bootloader</strong>. It replaces the vendor's first-stage loader entirely: LightSpeed Studio's own code brings up the clocks, DDR memory and SD card, checks the boot image, loads the FPGA with the Phase CPU, and hands off to the kernel. No vendor boot code runs after the chip's built-in BootROM.</p>
 <table>
   <tr><th>Step</th><th>What happens</th><th>Status</th></tr>
   <tr><td>1</td><td>Zynq BootROM reads <code>BOOT.BIN</code> from SD</td><td><span class="badge b-on">board</span></td></tr>
@@ -151,9 +151,20 @@
   <tr><td>CPU1</td><td>Cortex-A9</td><td>Kernel-only work; online at boot, 32/32 ping and 16/16 burst in order</td></tr>
   <tr><td>G1P</td><td>FPGA <code>0x40000000</code>, IRQ 61</td><td>Phase math accelerator</td></tr>
   <tr><td>G64S</td><td>FPGA <code>0x40001000</code></td><td>Phase-fabric sidecar</td></tr>
-  <tr><td>Phase CPU</td><td>FPGA <code>0x40002000</code></td><td>Custom processor for Phase programs</td></tr>
+  <tr><td>Phase CPU</td><td>FPGA <code>0x40002000</code></td><td>LightSpeed Studio processor with its own phase-algebra instruction set</td></tr>
 </table>
-<h3>Phase CPU</h3>
+<h3>Phase CPU: LightSpeed Studio's own instruction set</h3>
+<p>The Phase CPU is a processor designed by LightSpeed Studio and built into the FPGA. Its instruction set is <strong>LightSpeed Studio's own, built on the Golden Phase algebra, not on Boolean logic</strong>. Registers and memory cells hold <strong>phase states (Φ0 to Φ3)</strong>, not true/false bits, and the core operations are phase operations: <code>compose</code> and <code>reflect</code>, not AND / OR / NOT.</p>
+<table>
+  <tr><th>Group</th><th>Instructions</th></tr>
+  <tr><td>Phase algebra</td><td>LOAD, COMPOSE, REFLECT, THRESHOLD, ENERGY</td></tr>
+  <tr><td>Phase arithmetic</td><td>KLEIN, MUL, INV, INVOL, DIV</td></tr>
+  <tr><td>Control flow</td><td>JMP, JZ, JNZ, CALL, RET, HALT</td></tr>
+  <tr><td>Stack and memory</td><td>PUSH, POP, LOADMEM, STOREMEM (phase cells)</td></tr>
+  <tr><td>Multi-cell phase numbers</td><td>ACMP (compare), ASTEP (step with carry / borrow)</td></tr>
+  <tr><td>Output streams</td><td>PRINT, OUTW</td></tr>
+  <tr><td>ISA-2 vector</td><td>16-lane phase vector operations (vector compose, inverse, multiply)</td></tr>
+</table>
 <table>
   <tr><th>Area</th><th>On the board</th></tr>
   <tr><td>Memory</td><td>16,384 instruction words, 65,536 data cells, 12,288–16,384 stack</td></tr>

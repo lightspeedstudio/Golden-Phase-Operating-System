@@ -26,12 +26,28 @@ Everything is built on the Golden Phase mathematics: four phase states, **Φ0 to
 | G64S | FPGA, `0x40001000` | Phase-fabric sidecar |
 | Phase CPU | FPGA, `0x40002000` | Custom processor that runs Phase programs, with a 16-lane vector unit (ISA-2) |
 
+## The Phase CPU instruction set
+
+The Phase CPU is LightSpeed Studio's own processor, and its instruction set is LightSpeed Studio's own. It is **built on the Golden Phase algebra, not on Boolean logic**: registers and memory cells hold phase states (Φ0 to Φ3), not true/false bits, and the core operations are `compose` and `reflect`, not AND / OR / NOT.
+
+| Group | Instructions |
+|---|---|
+| Phase algebra | LOAD, COMPOSE, REFLECT, THRESHOLD, ENERGY |
+| Phase arithmetic | KLEIN, MUL, INV, INVOL, DIV |
+| Control flow | JMP, JZ, JNZ, CALL, RET, HALT |
+| Stack and memory | PUSH, POP, LOADMEM, STOREMEM (phase cells) |
+| Multi-cell phase numbers | ACMP, ASTEP |
+| Output streams | PRINT, OUTW |
+| ISA-2 vector | 16-lane phase vector operations |
+
 ## Boot sequence
+
+GPOS boots with **GP-S1, the LightSpeed Studio bootloader**. It replaces the vendor's first-stage loader: after the chip's built-in BootROM, every step is LightSpeed Studio code.
 
 | Step | What happens |
 |---|---|
 | 1 | Zynq BootROM reads `BOOT.BIN` from the SD card |
-| 2 | **GP-S1**, the system's own stage-1 loader: clocks, DDR memory, SD card |
+| 2 | **GP-S1, the LightSpeed Studio bootloader**: clocks, DDR memory, SD card |
 | 3 | Image header and signature checked (software) |
 | 4 | FPGA bitstream loaded (Phase CPU, G1P, G64S) |
 | 5 | Kernel handoff, jump to `0x00100060` |

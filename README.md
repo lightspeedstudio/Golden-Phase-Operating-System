@@ -4,7 +4,7 @@
 
 **Golden Phase Operating System** is a bare-metal operating system for the Zynq-7000 (ARM Cortex-A9 + FPGA), built on the Golden Phase mathematical kernel.
 
-It runs directly on the hardware with no Linux underneath. A custom **Phase CPU** lives in the FPGA fabric beside the ARM cores, and the system has its own language, **Golden Phase Language (GPL)**.
+It runs directly on the hardware with no Linux underneath, and boots with **GP-S1, the LightSpeed Studio bootloader**. A custom **Phase CPU** lives in the FPGA fabric beside the ARM cores, with LightSpeed Studio's own instruction set **built on the Golden Phase algebra, not on Boolean logic**. The system has its own language, **Golden Phase Language (GPL)**.
 
 *Deterministic · Modular · Embedded*
 
