@@ -8,6 +8,8 @@ It runs directly on the hardware with no Linux underneath, and boots with **GP-S
 
 *Deterministic · Modular · Embedded*
 
+**[Explore the complete system →](https://lightspeedstudio.github.io/Golden-Phase-Operating-System/docs/GPOS_COMPLETE_SYSTEM.html)**
+
 ## Architecture
 
 | Layer | What it is |
@@ -42,7 +44,7 @@ A bootable image for the **Zynq-7000 PZ7020** board is on the [Releases](https:/
 | [Commands](docs/COMMANDS.md) | Every command at the `gpos>` prompt |
 | [Features](docs/FEATURES.md) | What the OS does and what is verified on the board |
 | [Architecture](docs/ARCHITECTURE.md) | Layers, hardware, boot sequence, storage, security |
-| [Complete system](docs/GPOS_COMPLETE_SYSTEM.html) | Full reference: every subsystem with its v2.1 board status (download and open in a browser) |
+| [Complete system](https://lightspeedstudio.github.io/Golden-Phase-Operating-System/docs/GPOS_COMPLETE_SYSTEM.html) | Full reference: every subsystem with its v2.1 board status |
 
 ## Source code
 
