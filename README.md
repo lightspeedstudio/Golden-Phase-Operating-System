@@ -32,7 +32,9 @@ Golden Phase OS boots and runs on the Zynq-7000 board. On the current research i
 
 ## Source code
 
-The source code will be published here as clean, board-verified releases.
+**The full open-source code is available now on request.** Email the founder at **lightspeedstudio.io@gmail.com** or **support@lightspeedstudio.io**.
+
+**The full source code will be re-released here soon**, as clean, board-verified releases.
 
 ## License
 
