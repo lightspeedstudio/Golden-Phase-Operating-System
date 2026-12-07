@@ -82,7 +82,8 @@
   <a href="#s13"><span class="n">13</span> StateClock</a>
   <a href="#s14"><span class="n">14</span> StateChain and roots</a>
   <a href="#s15"><span class="n">15</span> PhaseDoctor diagnostics</a>
-  <a href="#s16"><span class="n">16</span> Commands</a>
+  <a href="#s16"><span class="n">16</span> PhaseBreaker security audit</a>
+  <a href="#s17"><span class="n">17</span> Commands</a>
 </nav>
 
 <h2 id="s1"><span class="num">1</span> What this OS is</h2>
@@ -223,7 +224,31 @@
   <tr><td><code>phasedoctor</code></td><td>Everything above, consolidated</td><td><strong>162 / 162 executed checks pass</strong></td></tr>
 </table>
 
-<h2 id="s16"><span class="num">16</span> Commands</h2>
+<h2 id="s16"><span class="num">16</span> PhaseBreaker security audit</h2>
+<p>PhaseBreaker is the system's security audit. It recovers the recorded audit findings and corrections, then runs current read-only checks, and always keeps the two apart, so a past fix is never reported as proven today. It does no exploitation, fault injection or privilege change.</p>
+<table>
+  <tr><th>Audit area</th></tr>
+  <tr><td>Previously identified findings and recorded corrections</td></tr>
+  <tr><td>Authorization and privilege enforcement</td></tr>
+  <tr><td>Program identity and trust enforcement</td></tr>
+  <tr><td>StateChain integrity</td></tr>
+  <tr><td>PhaseSentinel authorization and containment</td></tr>
+  <tr><td>PhaseGuard availability</td></tr>
+  <tr><td>Isolation and memory protection</td></tr>
+  <tr><td>Unresolved verification items and deferred findings</td></tr>
+</table>
+<p>Every row carries one label:</p>
+<table>
+  <tr><th>Label</th><th>Meaning</th></tr>
+  <tr><td>Checked</td><td>A read-only check that ran now, on this boot</td></tr>
+  <tr><td>Historical</td><td>A recorded correction or evidence, shown but not re-verified now</td></tr>
+  <tr><td>Static</td><td>Build configuration or source finding, not runtime proof</td></tr>
+  <tr><td>Deferred</td><td>A finding the records leave open</td></tr>
+  <tr><td>Unverified</td><td>Nothing established</td></tr>
+</table>
+<p>On the v2.1 board: 50 rows, <strong>19 checks pass, 0 fail</strong>. Historical rows are never counted as a pass. <span class="badge b-on">board</span> Run it with <code>phasebreaker</code>.</p>
+
+<h2 id="s17"><span class="num">17</span> Commands</h2>
 <p>All 76 commands at the <code>gpos&gt;</code> prompt are listed in <a href="COMMANDS.md">COMMANDS.md</a>. Type <code>help</code> on the board for the same list.</p>
 
 <footer>
