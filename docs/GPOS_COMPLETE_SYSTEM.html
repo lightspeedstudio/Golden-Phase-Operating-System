@@ -83,7 +83,6 @@
   <a href="#s14"><span class="n">14</span> StateChain and roots</a>
   <a href="#s15"><span class="n">15</span> PhaseDoctor diagnostics</a>
   <a href="#s16"><span class="n">16</span> Commands</a>
-  <a href="#s17"><span class="n">17</span> Not yet claimed</a>
 </nav>
 
 <h2 id="s1"><span class="num">1</span> What this OS is</h2>
@@ -226,18 +225,6 @@
 
 <h2 id="s16"><span class="num">16</span> Commands</h2>
 <p>All 76 commands at the <code>gpos&gt;</code> prompt are listed in <a href="COMMANDS.md">COMMANDS.md</a>. Type <code>help</code> on the board for the same list.</p>
-
-<h2 id="s17"><span class="num">17</span> Not yet claimed</h2>
-<ul>
-  <li>No hardware root of trust yet: the boot image signature is checked in software.</li>
-  <li>Authenticated checkpoints do not yet persist across reboots; rolling back a whole stored state is not detectable without a hardware-backed secret.</li>
-  <li>PhaseSentinel recovery needs a pinned trust anchor.</li>
-  <li>Further fault-injection tests (memory, address and checkpoint corruption) are designed but not yet run on the board.</li>
-  <li>Ethernet (PhaseLink) on the board is present but not covered by this release's tests.</li>
-  <li>IPC is research only. <code>ssh</code> and the outbound AI bridge run only in the hosted build.</li>
-  <li>PhaseSentinel does not claim address-space containment.</li>
-  <li>The ANOM encrypted overlay is proven in the hosted build, not claimed on the board.</li>
-</ul>
 
 <footer>
   Golden Phase OS v2.1 · LightSpeed Studio, LLC · Full source code available on request: lightspeedstudio.io@gmail.com or support@lightspeedstudio.io.<br>
