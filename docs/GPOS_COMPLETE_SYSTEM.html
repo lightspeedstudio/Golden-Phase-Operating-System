@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPOS Complete System: Features, Subsystems, Status (v2.1)</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2330; --border:#30363d;
+    --text:#e6edf3; --muted:#9aa5b1; --faint:#6e7681;
+    --phi0:#6e7681; --phi1:#58a6ff; --phi2:#bc8cff; --phi3:#e3b341;
+    --accent:#2dd4bf; --ok:#3fb950; --warn:#d29922; --danger:#f85149;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;font-size:16px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px 80px}
+  code{font-family:var(--mono);font-size:.88em;background:var(--panel2);padding:.12em .4em;border-radius:5px;border:1px solid var(--border)}
+  pre{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:16px;overflow:auto;font-family:var(--mono);font-size:.82em;line-height:1.5}
+  h2{font-size:1.55rem;margin:2.4em 0 .35em;padding-top:.55em;border-top:1px solid var(--border)}
+  h3{font-size:1.12rem;margin:1.5em 0 .3em;color:#fff}
+  h2 .num{color:var(--accent);font-variant-numeric:tabular-nums;margin-right:.4em}
+  .muted{color:var(--muted)}
+  header.hero{padding:56px 0 36px;text-align:center;
+    background:radial-gradient(900px 380px at 50% -120px, rgba(45,212,191,.16), transparent 70%),linear-gradient(180deg,#10151d,var(--bg));
+    border-bottom:1px solid var(--border)}
+  h1{font-size:2.4rem;margin:.18em 0 .15em;letter-spacing:-.4px}
+  .sub{color:var(--muted);font-size:1.08rem;margin:0 auto;max-width:720px}
+  .dots{display:flex;gap:10px;justify-content:center;margin:22px 0 4px}
+  .dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:.7rem;font-weight:700;color:#0d1117}
+  .d0{background:var(--phi0)} .d1{background:var(--phi1)} .d2{background:var(--phi2)} .d3{background:var(--phi3)}
+  .banner{background:var(--panel);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;padding:16px 18px;margin:22px 0}
+  .banner.honest{border-left-color:var(--warn)}
+  nav.toc{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px 22px;margin:28px 0;columns:2;column-gap:34px}
+  nav.toc a{display:block;color:var(--text);padding:3px 0;font-size:.92rem}
+  nav.toc a .n{color:var(--accent);font-family:var(--mono);margin-right:.45em}
+  table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:.9rem}
+  th,td{border:1px solid var(--border);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:var(--panel2);color:#fff;font-weight:600}
+  tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+  .badge{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.35px;padding:.16em .55em;border-radius:999px;text-transform:uppercase;vertical-align:middle;white-space:nowrap}
+  .b-on{background:rgba(63,185,80,.16);color:#56d364;border:1px solid rgba(63,185,80,.35)}
+  .b-res{background:rgba(210,153,34,.16);color:#e3b341;border:1px solid rgba(210,153,34,.35)}
+  .b-host{background:rgba(88,166,255,.14);color:#79c0ff;border:1px solid rgba(88,166,255,.35)}
+  .b-no{background:rgba(248,81,73,.12);color:#f85149;border:1px solid rgba(248,81,73,.3)}
+  footer{margin:48px 0 20px;color:var(--faint);font-size:.85rem;border-top:1px solid var(--border);padding-top:16px}
+  @media(max-width:700px){nav.toc{columns:1}h1{font-size:1.8rem}}
+  @media print{body{background:#fff;color:#111}header.hero{background:#fff;border:none}a{color:#000}
+    pre,code,th,td,.banner,nav.toc{border-color:#ccc}pre,code,.banner,nav.toc,th{background:#f6f6f6 !important;color:#111}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>Golden Phase Operating System</h1>
+    <p class="sub">Complete system reference for <strong>v2.1</strong> on the Zynq-7000 PZ7020 board: features, subsystems, hardware and status. Every status comes from the board's own UART output.</p>
+    <div class="dots"><div class="dot d0">Φ0</div><div class="dot d1">Φ1</div><div class="dot d2">Φ2</div><div class="dot d3">Φ3</div></div>
+    <p class="muted" style="margin-top:18px">LightSpeed Studio, LLC · December 2026<br>
+    Product: GPOS · Shell: <code>gpos&gt;</code> · Image: <code>GPOS_v2.1_PZ7020_BOOT.BIN</code></p>
+  </div>
+</header>
+
+<div class="wrap">
+
+<nav class="toc">
+  <a href="#s1"><span class="n">1</span> What this OS is</a>
+  <a href="#s2"><span class="n">2</span> v2.1 board results</a>
+  <a href="#s3"><span class="n">3</span> The four phase states</a>
+  <a href="#s4"><span class="n">4</span> Layer map</a>
+  <a href="#s5"><span class="n">5</span> Boot chain</a>
+  <a href="#s6"><span class="n">6</span> Hardware and the Phase CPU</a>
+  <a href="#s7"><span class="n">7</span> Golden Phase Language (GPL)</a>
+  <a href="#s8"><span class="n">8</span> Kernel subsystems</a>
+  <a href="#s9"><span class="n">9</span> Identity, login, MOD</a>
+  <a href="#s10"><span class="n">10</span> PhaseSentinel</a>
+  <a href="#s11"><span class="n">11</span> PhaseStack apps</a>
+  <a href="#s12"><span class="n">12</span> PhaseFS and the SD journal</a>
+  <a href="#s13"><span class="n">13</span> StateClock</a>
+  <a href="#s14"><span class="n">14</span> StateChain and roots</a>
+  <a href="#s15"><span class="n">15</span> PhaseDoctor diagnostics</a>
+  <a href="#s16"><span class="n">16</span> Commands</a>
+  <a href="#s17"><span class="n">17</span> Not yet claimed</a>
+</nav>
+
+<h2 id="s1"><span class="num">1</span> What this OS is</h2>
+<p>GPOS is a <strong>phase-native operating system</strong> that runs bare metal on the Zynq-7000: no Linux underneath. Every decision that claims mathematical law (process contention, page access, file locks, checksums) goes through one function in the kernel, the phase <code>compose</code>. Nothing else reimplements it.</p>
+<p>The same codebase also builds a hosted (PC) version for development. This page describes the <strong>board image</strong>.</p>
+<p>The v2.1 board build includes: <code>zynq-a9</code>, <code>identity</code>, <code>captable</code>, <code>sched2</code>, <code>pmm</code>, <code>cpu1</code>, <code>mmu-app-isolation</code>, <code>phasesentinel</code>, <code>phasestack</code>, <code>phasefs-journal</code>, <code>extmap</code>, <code>txlog</code>, <code>ipc</code>, <code>phaseguard-research</code>, <code>bm-net</code>, <code>usb</code>.</p>
+
+<h2 id="s2"><span class="num">2</span> v2.1 board results</h2>
+<table>
+  <tr><th>Check</th><th>Result</th></tr>
+  <tr><td>Full diagnostic run, <code>phasedoctor --live</code></td><td><span class="badge b-on">board</span> 162 checks, 162 pass, 0 fail</td></tr>
+  <tr><td>Math core on the physical Phase CPU</td><td><span class="badge b-on">board</span> PhaseOracle 40/40, PhaseCore 29/29, PhaseProof 27/27</td></tr>
+  <tr><td>Phase CPU vector unit (ISA-2)</td><td><span class="badge b-on">board</span> 19/19</td></tr>
+  <tr><td>G1P accelerator</td><td><span class="badge b-on">board</span> 64/64</td></tr>
+  <tr><td>G64S sidecar</td><td><span class="badge b-on">board</span> compose 16/16, reflect 4/4</td></tr>
+  <tr><td>PhaseSentinel / PMM / watchdog exercises</td><td><span class="badge b-on">board</span> 7/7, 6/6, 5/5</td></tr>
+  <tr><td>Live fault injection (clock tick skip)</td><td><span class="badge b-on">board</span> recovered, 5/5</td></tr>
+  <tr><td>Boot from a freshly prepared SD card</td><td><span class="badge b-on">board</span> boots to <code>gpos&gt;</code></td></tr>
+</table>
+
+<h2 id="s3"><span class="num">3</span> The four phase states</h2>
+<p>All state in GPOS is expressed in four phase states, <strong>Φ0 to Φ3</strong>, combined with two operations: <code>compose</code> (two states make one lawful state) and <code>reflect</code>. Two parties proposing states do not vote or take a maximum: they compose, and the result is always one of the four states.</p>
+<table>
+  <tr><th>State</th><th>Process (scheduler)</th><th>Memory page tag</th></tr>
+  <tr><td>Φ0</td><td>sleep / unmapped / exit</td><td>unmapped</td></tr>
+  <tr><td>Φ1</td><td>ready / user</td><td>user-mapped</td></tr>
+  <tr><td>Φ2</td><td>running / kernel</td><td>kernel-mapped</td></tr>
+  <tr><td>Φ3</td><td>syscall / locked</td><td>locked</td></tr>
+</table>
+<h3>Legal process transitions</h3>
+<pre>Φ0 → Φ1
+Φ1 → Φ0, Φ2
+Φ2 → Φ1, Φ3
+Φ3 → Φ0, Φ1</pre>
+<p>An illegal transition is logged as a violation on the StateChain, never silently accepted.</p>
+
+<h2 id="s4"><span class="num">4</span> Layer map</h2>
+<table>
+  <tr><th>Layer</th><th>Parts</th></tr>
+  <tr><td>Applications</td><td>Verified PhaseStack apps and plugins</td></tr>
+  <tr><td>System services</td><td>PhaseFS, StateChain, identity, capabilities, PhaseSentinel, PhaseDoctor</td></tr>
+  <tr><td>Kernel</td><td>Scheduler, memory manager, MMU isolation, syscalls, interrupts, StateClock</td></tr>
+  <tr><td>Drivers</td><td>SD card, UART, timers, GIC interrupt controller, Ethernet (GEM0), USB</td></tr>
+  <tr><td>Hardware</td><td>ARM Cortex-A9 x2; FPGA: Phase CPU, G1P, G64S</td></tr>
+</table>
+
+<h2 id="s5"><span class="num">5</span> Boot chain</h2>
+<p>v2.1 boots with its own stage-1 loader, <strong>GP-S1</strong>, instead of a vendor first-stage loader.</p>
+<table>
+  <tr><th>Step</th><th>What happens</th><th>Status</th></tr>
+  <tr><td>1</td><td>Zynq BootROM reads <code>BOOT.BIN</code> from SD</td><td><span class="badge b-on">board</span></td></tr>
+  <tr><td>2</td><td>GP-S1: UART, clocks, DDR, watchdog stop, SD init (ADMA2)</td><td><span class="badge b-on">board</span></td></tr>
+  <tr><td>3</td><td>Image header and signature checked</td><td><span class="badge b-on">board</span> software check; <span class="badge b-res">in progress</span> hardware root of trust</td></tr>
+  <tr><td>4</td><td>FPGA bitstream loaded through PCAP</td><td><span class="badge b-on">board</span></td></tr>
+  <tr><td>5</td><td>Kernel handoff, jump to <code>0x00100060</code></td><td><span class="badge b-on">board</span></td></tr>
+  <tr><td>6</td><td>MMU isolation, journal recovery, subsystems awaken, CPU1 online</td><td><span class="badge b-on">board</span></td></tr>
+  <tr><td>7</td><td>Hardware self-tests, then the <code>gpos&gt;</code> shell</td><td><span class="badge b-on">board</span></td></tr>
+</table>
+
+<h2 id="s6"><span class="num">6</span> Hardware and the Phase CPU</h2>
+<table>
+  <tr><th>Part</th><th>Where</th><th>Role</th></tr>
+  <tr><td>CPU0</td><td>Cortex-A9</td><td>Kernel and isolated apps (MMU: kernel write-xor-execute, apps CPU0-only)</td></tr>
+  <tr><td>CPU1</td><td>Cortex-A9</td><td>Kernel-only work; online at boot, 32/32 ping and 16/16 burst in order</td></tr>
+  <tr><td>G1P</td><td>FPGA <code>0x40000000</code>, IRQ 61</td><td>Phase math accelerator</td></tr>
+  <tr><td>G64S</td><td>FPGA <code>0x40001000</code></td><td>Phase-fabric sidecar</td></tr>
+  <tr><td>Phase CPU</td><td>FPGA <code>0x40002000</code></td><td>Custom processor for Phase programs</td></tr>
+</table>
+<h3>Phase CPU</h3>
+<table>
+  <tr><th>Area</th><th>On the board</th></tr>
+  <tr><td>Memory</td><td>16,384 instruction words, 65,536 data cells, 12,288–16,384 stack</td></tr>
+  <tr><td>Instructions</td><td>Load, compose, reflect, threshold, energy, jumps, calls, push/pop, memory, Klein / multiply / inverse / divide, streams; illegal opcodes fault</td></tr>
+  <tr><td>Fault handling</td><td>Bad jumps, out-of-range memory, empty stack, divide by zero all fault as designed</td></tr>
+  <tr><td>ISA-2 vector unit</td><td>16 lanes; vector equals scalar equals model; measured speedups 14.5x, 18.7x, 3.6x</td></tr>
+  <tr><td>Throughput</td><td>533,333,333 lane operations per second (measured)</td></tr>
+</table>
+
+<h2 id="s7"><span class="num">7</span> Golden Phase Language (GPL)</h2>
+<p>GPL is the system's own language. On every boot the board assembles the GPL compiler <strong>on the Phase CPU itself</strong> (12,859 words), compiles test programs, and runs them, including vector programs on ISA-2. <span class="badge b-on">board</span></p>
+
+<h2 id="s8"><span class="num">8</span> Kernel subsystems</h2>
+<table>
+  <tr><th>Subsystem</th><th>What it is</th><th>In v2.1</th></tr>
+  <tr><td><code>pmm</code></td><td>Physical memory manager: 4 KiB frames, allocate / free / quarantine</td><td><span class="badge b-on">board</span> self-test 6/6</td></tr>
+  <tr><td><code>captable</code></td><td>Generational objects and capabilities; closing bumps the generation so stale handles fail</td><td><span class="badge b-on">included</span></td></tr>
+  <tr><td><code>sched2</code></td><td>Run queues and timing wheel (weighted virtual runtime, deadlines, sleep)</td><td><span class="badge b-on">included</span></td></tr>
+  <tr><td><code>ipc</code></td><td>Bounded message queues, guarded by capabilities</td><td><span class="badge b-res">research</span> not for a production image</td></tr>
+  <tr><td><code>extmap</code></td><td>Block allocator and extents</td><td><span class="badge b-on">included</span></td></tr>
+  <tr><td><code>txlog</code></td><td>File-system transaction journal: prepared → writing → verified → committed, or rolled back</td><td><span class="badge b-on">included</span></td></tr>
+</table>
+<p class="muted">Run <code>phasecheck</code> and <code>phaselens</code> on the board for each subsystem's live status.</p>
+
+<h2 id="s9"><span class="num">9</span> Identity, login, MOD</h2>
+<p>There is no built-in password. On first boot the user runs <code>passwd</code> and chooses the Root password (Argon2id). <code>login</code> opens a session bound to that boot. Elevated actions use <code>mod &lt;op&gt;</code>: a scoped, time-limited ticket per action, never a permanent superuser shell. Identity events are kept in a hash-chained ledger and an identity history on the SD card.</p>
+
+<h2 id="s10"><span class="num">10</span> PhaseSentinel</h2>
+<p>Fail-closed launch and observation. A program launches only if its content hash matches its signed manifest, it is not quarantined, and its requested rights fit its policy. Sentinel observes syscalls and can quarantine or isolate a process: kill it, revoke its capabilities, and block it from relaunching, with evidence recorded on the StateChain. <span class="badge b-on">board</span> exercise 7/7. Recovery needs a pinned trust anchor: <span class="badge b-res">in progress</span>.</p>
+
+<h2 id="s11"><span class="num">11</span> PhaseStack apps</h2>
+<p>Verified app packages: signed manifest, package root, revocation and generation checks, immutable install store, re-hash at launch, and execution in the Phase VM only. Plugins get their own VM with capabilities intersected with the host app's. The app registry root is printed at boot as <code>AppRegistryRoot</code>. <span class="badge b-on">board</span> <code>mod app.install</code>.</p>
+
+<h2 id="s12"><span class="num">12</span> PhaseFS and the SD journal</h2>
+<p>PhaseFS is the OS file system: every file and directory carries a phase tag. On the board, the SD card has an <strong>8 MiB journal partition</strong> (type 0xDA). The kernel finds it at boot and recovers it, so file-system changes survive a power loss. <span class="badge b-on">board</span></p>
+<table>
+  <tr><th>Partition</th><th>Type</th><th>Role</th></tr>
+  <tr><td>0</td><td>FAT32, active</td><td><code>BOOT.BIN</code> and files</td></tr>
+  <tr><td>1</td><td>0xDA, 8 MiB, end of card</td><td>PhaseFS journal</td></tr>
+</table>
+
+<h2 id="s13"><span class="num">13</span> StateClock</h2>
+<p>A dual clock. <strong>Chronos</strong> counts monotonic ticks. <strong>Kairos</strong> tracks position on a 10-sector golden atlas. Commands: <code>clock</code>, <code>state</code>.</p>
+
+<h2 id="s14"><span class="num">14</span> StateChain and roots</h2>
+<p>Every object has an append-only chain of state changes. Forks and reorders are errors. Chains roll up into Merkle roots for processes, memory, the file system, the VM, syscalls and drivers, bound together in a kernel root.</p>
+<table>
+  <tr><th>Root</th><th>Binds</th></tr>
+  <tr><td><code>EquationRoot</code></td><td>The mathematical authority of the kernel; printed at every boot</td></tr>
+  <tr><td><code>BootSessionRoot</code></td><td>This boot's life: equation root, init process, kernel root, boot tick</td></tr>
+  <tr><td><code>AppRegistryRoot</code></td><td>The installed app registry</td></tr>
+</table>
+<p>On the board, the ledger's stored root equals its recomputed root. <span class="badge b-on">board</span></p>
+
+<h2 id="s15"><span class="num">15</span> PhaseDoctor diagnostics</h2>
+<p>Read-only diagnostics that never count a static, partial or unmeasured result as a pass.</p>
+<table>
+  <tr><th>Tool</th><th>Area</th><th>v2.1 board</th></tr>
+  <tr><td><code>phaseoracle</code></td><td>Independent math verification</td><td>40/40</td></tr>
+  <tr><td><code>phasecore</code></td><td>Mathematical core</td><td>29/29</td></tr>
+  <tr><td><code>phaseproof</code></td><td>Algebraic properties</td><td>27/27</td></tr>
+  <tr><td><code>phaselens</code></td><td>Where the math is used</td><td>Static map</td></tr>
+  <tr><td><code>phasecheck</code></td><td>Readiness</td><td>11 pass, 1 not measured</td></tr>
+  <tr><td><code>phasepulse</code></td><td>Timing</td><td>Measured values</td></tr>
+  <tr><td><code>phaseforge</code></td><td>Bounded checks, stress capability</td><td>13 pass</td></tr>
+  <tr><td><code>phasesentinel</code></td><td>Sentinel</td><td>7 pass, 1 not measured</td></tr>
+  <tr><td><code>phaseintegrity</code></td><td>Integrity, authentication, crypto</td><td>16 pass, 1 partial</td></tr>
+  <tr><td><code>phasebreaker</code></td><td>Security audit</td><td>19 pass, 2 open</td></tr>
+  <tr><td><code>phasedoctor</code></td><td>Everything above, consolidated</td><td><strong>162 / 162 executed checks pass</strong></td></tr>
+</table>
+
+<h2 id="s16"><span class="num">16</span> Commands</h2>
+<p>All 76 commands at the <code>gpos&gt;</code> prompt are listed in <a href="COMMANDS.md">COMMANDS.md</a>. Type <code>help</code> on the board for the same list.</p>
+
+<h2 id="s17"><span class="num">17</span> Not yet claimed</h2>
+<ul>
+  <li>No hardware root of trust yet: the boot image signature is checked in software.</li>
+  <li>Authenticated checkpoints do not yet persist across reboots; rolling back a whole stored state is not detectable without a hardware-backed secret.</li>
+  <li>PhaseSentinel recovery needs a pinned trust anchor.</li>
+  <li>Further fault-injection tests (memory, address and checkpoint corruption) are designed but not yet run on the board.</li>
+  <li>Ethernet (PhaseLink) on the board is present but not covered by this release's tests.</li>
+  <li>IPC is research only. <code>ssh</code> and the outbound AI bridge run only in the hosted build.</li>
+  <li>PhaseSentinel does not claim address-space containment.</li>
+  <li>The ANOM encrypted overlay is proven in the hosted build, not claimed on the board.</li>
+</ul>
+
+<footer>
+  Golden Phase OS v2.1 · LightSpeed Studio, LLC · Full source code available on request: lightspeedstudio.io@gmail.com or support@lightspeedstudio.io.<br>
+  Print to PDF from the browser: File → Print → Save as PDF.
+</footer>
+</div>
+</body>
+</html>
