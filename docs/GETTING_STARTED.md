@@ -29,7 +29,7 @@ Golden Phase OS needs a specific card layout. **A plain FAT32 card will not boot
 | 0 | FAT32 (0x0C), active, starts at 1 MiB | The rest of the card | `BOOT.BIN` |
 | 1 | Journal (0xDA) | 8 MiB, at the end of the card | The PhaseFS journal |
 
-For the card-preparation tool, email **support@lightspeedstudio.io**.
+The card scripts in [`setup/`](../setup/README.md) build this layout for you (Windows and Linux).
 
 ## 3. Copy the image
 
