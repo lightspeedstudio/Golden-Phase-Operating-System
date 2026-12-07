@@ -30,9 +30,23 @@
     border-bottom:1px solid var(--border)}
   h1{font-size:2.4rem;margin:.18em 0 .15em;letter-spacing:-.4px}
   .sub{color:var(--muted);font-size:1.08rem;margin:0 auto;max-width:720px}
-  .dots{display:flex;gap:10px;justify-content:center;margin:22px 0 4px}
-  .dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:.7rem;font-weight:700;color:#0d1117}
-  .d0{background:var(--phi0)} .d1{background:var(--phi1)} .d2{background:var(--phi2)} .d3{background:var(--phi3)}
+  .rail{position:relative;display:flex;justify-content:space-between;align-items:center;max-width:440px;margin:34px auto 10px;padding:0 6px}
+  .rail::before{content:"";position:absolute;left:34px;right:34px;top:50%;height:2px;transform:translateY(-50%);
+    background:linear-gradient(90deg,var(--phi0),var(--phi1),var(--phi2),var(--phi3));opacity:.55;box-shadow:0 0 12px rgba(227,179,65,.35)}
+  .rail::after{content:"";position:absolute;top:50%;left:34px;width:10px;height:10px;margin-top:-5px;border-radius:50%;
+    background:#fff;box-shadow:0 0 12px #fff,0 0 24px var(--accent);animation:travel 4.8s ease-in-out infinite}
+  .orb{position:relative;z-index:1;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;
+    font-family:"Cambria Math","Times New Roman",Georgia,serif;font-size:1.35rem;font-weight:700;color:#fff;letter-spacing:.5px;
+    text-shadow:0 1px 4px rgba(0,0,0,.55);
+    border:1px solid rgba(255,255,255,.25);animation:pulse 4.8s ease-in-out infinite}
+  .orb small{position:absolute;top:74px;font-family:var(--sans);text-shadow:none;font-size:.62rem;font-weight:600;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;white-space:nowrap}
+  .o0{background:radial-gradient(circle at 32% 28%,#a9b2bc,var(--phi0) 55%,#2b3138);box-shadow:0 0 18px rgba(110,118,129,.55)}
+  .o1{background:radial-gradient(circle at 32% 28%,#b9dcff,var(--phi1) 55%,#1b4a80);box-shadow:0 0 22px rgba(88,166,255,.65);animation-delay:1.2s}
+  .o2{background:radial-gradient(circle at 32% 28%,#e6d4ff,var(--phi2) 55%,#4f2b80);box-shadow:0 0 22px rgba(188,140,255,.65);animation-delay:2.4s}
+  .o3{background:radial-gradient(circle at 32% 28%,#fff0c2,var(--phi3) 55%,#7a5a10);box-shadow:0 0 26px rgba(227,179,65,.75);animation-delay:3.6s}
+  @keyframes pulse{0%,100%{transform:scale(1);filter:brightness(1)}12%{transform:scale(1.12);filter:brightness(1.35)}25%{transform:scale(1);filter:brightness(1)}}
+  @keyframes travel{0%{left:34px}50%{left:calc(100% - 44px)}100%{left:34px}}
+  @media(prefers-reduced-motion:reduce){.orb,.rail::after{animation:none}}
   .banner{background:var(--panel);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;padding:16px 18px;margin:22px 0}
   .banner.honest{border-left-color:var(--warn)}
   nav.toc{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px 22px;margin:28px 0;columns:2;column-gap:34px}
@@ -58,8 +72,13 @@
   <div class="wrap">
     <h1>Golden Phase Operating System</h1>
     <p class="sub">Complete system reference for <strong>v2.1</strong> on the Zynq-7000 PZ7020 board: features, subsystems, hardware and status. Every status comes from the board's own UART output.</p>
-    <div class="dots"><div class="dot d0">Φ0</div><div class="dot d1">Φ1</div><div class="dot d2">Φ2</div><div class="dot d3">Φ3</div></div>
-    <p class="muted" style="margin-top:18px">LightSpeed Studio, LLC · December 2026<br>
+    <div class="rail">
+      <div class="orb o0">Φ0<small>rest</small></div>
+      <div class="orb o1">Φ1<small>ready</small></div>
+      <div class="orb o2">Φ2<small>running</small></div>
+      <div class="orb o3">Φ3<small>locked</small></div>
+    </div>
+    <p class="muted" style="margin-top:44px">LightSpeed Studio, LLC · December 2026<br>
     Product: GPOS · Shell: <code>gpos&gt;</code> · Image: <code>GPOS_v2.1_PZ7020_BOOT.BIN</code></p>
   </div>
 </header>
