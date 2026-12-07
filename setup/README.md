@@ -96,6 +96,37 @@ You don't edit inside the scripts. You only change the values you type:
 
 Both scripts check the image's SHA-256 against the release before writing anything, and stop if the download is damaged.
 
+## Note: partition table requirements
+
+If you prepare the card another way (your own script, another tool, or with help from an AI), the card **must** match this exactly, or the kernel stops at boot with `fsj: no partition 1`.
+
+| Item | Required value |
+|---|---|
+| Partition table | **MBR** (DOS label), not GPT |
+| Sector size | 512 bytes |
+| **Entry 1** (first MBR slot) | Type **`0x0C`** (FAT32 LBA), marked **active / bootable** |
+| Entry 1 start | LBA **2048** (1 MiB) |
+| Entry 1 size | Up to the start of entry 2, in whole MiB |
+| Entry 1 file system | **FAT32**, 4 KiB clusters, label `GPOS` |
+| Entry 1 contents | `BOOT.BIN` in the **root** (renamed from `GPOS_v2.1_PZ7020_BOOT.BIN`) |
+| **Entry 2** (second MBR slot) | Type **`0xDA`** (GPOS journal), **no file system**, no drive letter |
+| Entry 2 size | **16384 sectors** (exactly 8 MiB) |
+| Entry 2 position | The **last 8 MiB of the card**: start LBA = `floor((total_sectors − 16384) / 2) × 2` |
+| Entry 2 contents | **All zeros** for a new card (the OS writes its journal there) |
+| Entries 3 and 4 | **Empty** |
+
+The kernel finds the journal through **entry 2** of the MBR table (it prints `fsj: partition 1 start_lba=…` at boot, counting from 0).
+
+Example layout as `sfdisk` input, for a card with `T` total 512-byte sectors (`S1 = floor((T − 16384) / 2) × 2`, `N` = `S1 − 2048` rounded down to a multiple of 2048):
+
+```
+label: dos
+start=2048, size=N, type=c, bootable
+start=S1, size=16384, type=da
+```
+
+Then format entry 1 as FAT32 (`mkfs.vfat -F 32 -n GPOS -s 8`), zero entry 2, and copy `BOOT.BIN` to the root of entry 1.
+
 ## Then boot
 
 1. Put the card in the board.
