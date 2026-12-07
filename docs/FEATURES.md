@@ -26,6 +26,7 @@ What Golden Phase OS v2.1 does, and how far each part is proven. **Verified on t
 | Watchdog | 5/5 |
 | Fault injection and recovery (live clock tick skip) | Recovered, 5/5 |
 | Verified apps (PhaseStack) | `mod app.install` |
+| USB host: keyboard and mouse | Used on the board with this image |
 
 ## In progress
 
@@ -35,7 +36,7 @@ What Golden Phase OS v2.1 does, and how far each part is proven. **Verified on t
 | Authenticated checkpoints that persist across reboots | Checkpoints are checked within a boot; cross-reboot rollback detection needs a hardware-backed secret |
 | Sentinel recovery path | Needs a pinned trust anchor |
 | Further fault-injection tests: memory, address and checkpoint corruption | Designed, not yet run on the board |
-| Ethernet (PhaseLink) on the board | Command and driver path present; not covered by this release's tests |
+| Ethernet (PhaseLink) on the board | Built into the image; started with `net init`. Not yet re-tested on this release |
 
 ## Research only
 
