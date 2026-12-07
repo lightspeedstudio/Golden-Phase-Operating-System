@@ -27,6 +27,22 @@ What Golden Phase OS v2.1 does, and how far each part is proven. **Verified on t
 | Fault injection and recovery (live clock tick skip) | Recovered, 5/5 |
 | Verified apps (PhaseStack) | `mod app.install` |
 | USB host: keyboard and mouse | Used on the board with this image |
+| Ethernet: PhaseLink over GEM0 (EtherType 0x88B5) | Working on the board; started with `net init` |
+
+## Feature groups
+
+**Board** = runs on the v2.1 board image. **Hosted** = runs in the PC build of GPOS.
+
+| Group | What it gives you | Runs on |
+|---|---|---|
+| PhaseFS file system | Phase-tagged files and directories, path locking, integrity records, topology logs, checksums, StateChain tracking, SD journal | Board |
+| StateChain integrity | Append-only per-object event chains, cryptographic hashes, Merkle roots, sealed checkpoints, watchdog, boot-session and equation roots | Board |
+| AI control layer | A process and phase state per AI job, Φ3-gated authorization, rejection of unauthorized actions, input/output hashes, tracing, cancellation and isolation | Board (inbound over PhaseLink); Hosted (outbound) |
+| ANOM privacy mode | Public commitments instead of protected values, passphrase-gated access, quarantine controls | Board (mode and commitments); Hosted (encrypted overlay) |
+| Secure remote operation | Audited SSH: Ed25519 keys, authorized-key management, session tracking, command auditing, same rules as the local terminal | Hosted |
+| PhaseLink and PhaseNet | Phase networking over Ethernet: byte-to-phase encoding, proof-framed messages, replay detection, quarantine before trust, loopback and multi-node simulation | Board |
+| Engineering terminal | Files, processes, inspection, debugging, networking, phase operations, security, benchmarking, AI control | Board (76 commands); Hosted (90+, adds editor, scripting, SSH) |
+| Hardware-aware operation | Reports CPUs, workers, memory, devices and the active math backend; absent hardware reported as absent | Board |
 
 ## In progress
 
@@ -36,7 +52,6 @@ What Golden Phase OS v2.1 does, and how far each part is proven. **Verified on t
 | Authenticated checkpoints that persist across reboots | Checkpoints are checked within a boot; cross-reboot rollback detection needs a hardware-backed secret |
 | Sentinel recovery path | Needs a pinned trust anchor |
 | Further fault-injection tests: memory, address and checkpoint corruption | Designed, not yet run on the board |
-| Ethernet (PhaseLink) on the board | Built into the image; started with `net init`. Not yet re-tested on this release |
 
 ## Research only
 

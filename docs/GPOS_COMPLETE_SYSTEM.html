@@ -83,7 +83,8 @@
   <a href="#s14"><span class="n">14</span> StateChain and roots</a>
   <a href="#s15"><span class="n">15</span> PhaseDoctor diagnostics</a>
   <a href="#s16"><span class="n">16</span> PhaseBreaker security audit</a>
-  <a href="#s17"><span class="n">17</span> Commands</a>
+  <a href="#s17"><span class="n">17</span> Feature groups</a>
+  <a href="#s18"><span class="n">18</span> Commands</a>
 </nav>
 
 <h2 id="s1"><span class="num">1</span> What this OS is</h2>
@@ -103,6 +104,7 @@
   <tr><td>Live fault injection (clock tick skip)</td><td><span class="badge b-on">board</span> recovered, 5/5</td></tr>
   <tr><td>Boot from a freshly prepared SD card</td><td><span class="badge b-on">board</span> boots to <code>gpos&gt;</code></td></tr>
   <tr><td>USB host: keyboard and mouse</td><td><span class="badge b-on">board</span> working</td></tr>
+  <tr><td>Ethernet (PhaseLink, GEM0)</td><td><span class="badge b-on">board</span> working</td></tr>
 </table>
 
 <h2 id="s3"><span class="num">3</span> The four phase states</h2>
@@ -260,7 +262,80 @@
 </table>
 <p>On the v2.1 board: 50 rows, <strong>19 checks pass, 0 fail</strong>. Historical rows are never counted as a pass. <span class="badge b-on">board</span> Run it with <code>phasebreaker</code>.</p>
 
-<h2 id="s17"><span class="num">17</span> Commands</h2>
+<h2 id="s17"><span class="num">17</span> Feature groups</h2>
+<p><span class="badge b-on">board</span> runs on the v2.1 board image. <span class="badge b-host">hosted</span> runs in the PC build of GPOS.</p>
+
+<h3>PhaseFS file system <span class="badge b-on">board</span></h3>
+<p>Files and file-system objects carry phase-state information and audit history. File operations are recorded on the StateChain.</p>
+<ul>
+  <li>File and directory operations</li>
+  <li>Phase-tagged objects</li>
+  <li>Path locking</li>
+  <li>Integrity records and topology logs</li>
+  <li>Checksums and StateChain tracking</li>
+  <li>SD-card journal that survives power loss</li>
+</ul>
+
+<h3>StateChain integrity <span class="badge b-on">board</span></h3>
+<p>An append-only audit log of every important transition: what changed, when, and under what authority.</p>
+<ul>
+  <li>Append-only event chains, per-object history</li>
+  <li>Cryptographic event hashes, Merkle-root aggregation</li>
+  <li>Sealed (HMAC) checkpoints and watchdog auditing</li>
+  <li>Boot-session roots and equation-root verification</li>
+</ul>
+
+<h3>AI control layer <span class="badge b-on">board</span> inbound over PhaseLink · <span class="badge b-host">hosted</span> outbound</h3>
+<p>External AI models connect without unrestricted kernel access. Every AI job gets a process, a phase state, and Φ3-gated authorization.</p>
+<ul>
+  <li>One process per AI job, with a phase state</li>
+  <li>Φ3-gated authorization; unauthorized actions rejected</li>
+  <li>Input and output hashes recorded; operations traced</li>
+  <li>Job cancellation and isolation</li>
+</ul>
+
+<h3>ANOM privacy mode <span class="badge b-on">board</span> mode and commitments · <span class="badge b-host">hosted</span> encrypted overlay</h3>
+<p>Prove that protected state exists without exposing the protected value: auditability without unnecessary disclosure.</p>
+<ul>
+  <li>Public commitments instead of raw phase values</li>
+  <li>Protected object state, passphrase-gated access</li>
+  <li>Quarantine controls</li>
+</ul>
+
+<h3>Secure remote operation (SSH) <span class="badge b-host">hosted</span></h3>
+<p>An audited SSH operator channel. Remote commands use the same authority and StateChain as the local terminal.</p>
+<ul>
+  <li>Ed25519 key authentication, authorized-key management</li>
+  <li>Session tracking and command auditing</li>
+  <li>Same permission rules local and remote; no hidden second shell</li>
+</ul>
+
+<h3>PhaseLink and PhaseNet networking <span class="badge b-on">board</span></h3>
+<p>Phase-aware networking over the board's Ethernet (GEM0, EtherType <code>0x88B5</code>), with byte-to-phase encoding and proof-framed messages. Started with <code>net init</code>.</p>
+<ul>
+  <li>Ethernet on the board</li>
+  <li>Byte-to-phase encoding, proof-framed messages</li>
+  <li>Replay detection; quarantine before trust</li>
+  <li>Loopback and multi-node simulation</li>
+</ul>
+
+<h3>Engineering terminal <span class="badge b-on">board</span> 76 commands · <span class="badge b-host">hosted</span> 90+ with editor</h3>
+<ul>
+  <li>Files and directories, process control, system inspection</li>
+  <li>Debugging, networking, phase operations, security</li>
+  <li>Benchmarking and AI control</li>
+  <li>Built-in text editor, scripting and SSH management (hosted)</li>
+</ul>
+
+<h3>Hardware-aware operation <span class="badge b-on">board</span></h3>
+<p>GPOS reports what hardware is available and what is not, and never claims a capability it does not have.</p>
+<ul>
+  <li>Available CPUs and workers</li>
+  <li>Memory, devices and the active math backend</li>
+  <li>Absent or unavailable hardware reported as such</li>
+</ul>
+
+<h2 id="s18"><span class="num">18</span> Commands</h2>
 <p>All 76 commands at the <code>gpos&gt;</code> prompt are listed in <a href="COMMANDS.md">COMMANDS.md</a>. Type <code>help</code> on the board for the same list.</p>
 
 <footer>
